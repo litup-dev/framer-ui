@@ -10,6 +10,7 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import Script from "next/script";
 import { ClarityInit } from "@/components/shared/clarity";
+import { ServiceWorkerRegister } from "@/components/shared/service-worker-register";
 
 const suit = localFont({
   src: "./fonts/SUIT-Variable.woff2",
@@ -76,6 +77,7 @@ export default function RootLayout({
             <CommonModal />
             <ReportModal />
           </ReactQueryProvider>
+          <ServiceWorkerRegister />
         </Suspense>
         {/* Vercel Production 배포(main)에서만 활성화. Preview(develop)/로컬은 VERCEL_ENV가
             없거나 'production'이 아니라서 자동으로 비활성화된다. */}
