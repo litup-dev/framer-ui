@@ -62,6 +62,9 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${suit.variable} ${pretendard.variable}`}>
       <head>
+        {/* Next 15 스트리밍 메타데이터는 manifest 링크를 <body>로 내보내는데, 크롬은 <head>의
+            링크만 인식해서 PWA 설치가 안 된다. 그래서 head에 직접 명시한다. */}
+        <link rel="manifest" href="/manifest.webmanifest" />
         <script
           src="https://developers.kakao.com/sdk/js/kakao.js"
           async
