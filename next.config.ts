@@ -36,6 +36,18 @@ const nextConfig: NextConfig = {
     remotePatterns,
     unoptimized: true,
   },
+  async headers() {
+    return [
+      {
+        // 서비스워커 파일은 브라우저/CDN이 캐시하지 않게 해서 업데이트가 바로 반영되도록 한다.
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     const apiBaseUrl = process.env.API_BASE_URL;
     if (!apiBaseUrl) return [];
