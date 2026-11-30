@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -38,6 +38,19 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "LITUP - 밴드 공연 정보 플랫폼",
   description: "이제 흩어진 공연 정보를 한 곳에서 확인할 수 있습니다. LITUP은 전국 밴드 공연 정보를 모아 제공하는 플랫폼입니다.",
+  applicationName: "LITUP",
+  appleWebApp: {
+    capable: true,
+    title: "LITUP",
+    statusBarStyle: "default",
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
