@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Map,
@@ -169,6 +170,7 @@ interface KakaoMapProps {
 const KakaoMap = ({ club, clubs, placeInfo, onSelectClub }: KakaoMapProps) => {
   useKakaoLoader();
   const queryClient = useQueryClient();
+  const router = useRouter();
   const [map, setMap] = useState<kakao.maps.Map>();
   const [viewport, setViewport] = useState<Viewport | null>(null);
   // 선택한 클럽이 클러스터에 묶여 있는지 (묶여 있으면 칩 대신 클러스터를 강조)
@@ -427,6 +429,7 @@ const KakaoMap = ({ club, clubs, placeInfo, onSelectClub }: KakaoMapProps) => {
               name={club.name}
               hasTodayPerform={selectedHasTodayPerform}
               selected
+              onClick={() => router.push(`/club/${club.id}`)}
             />
           </CustomOverlayMap>
         )}

@@ -37,5 +37,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: ["/api/", "/login"] },
       { userAgent: BLOCKED_BOTS, disallow: "/" },
     ],
+    sitemap: "https://litup.kr/sitemap.xml",
   };
 }
