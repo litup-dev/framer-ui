@@ -36,9 +36,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://litup.kr";
+
 export const metadata: Metadata = {
-  title: "LITUP - 밴드 공연 정보 플랫폼",
-  description: "이제 흩어진 공연 정보를 한 곳에서 확인할 수 있습니다. LITUP은 전국 밴드 공연 정보를 모아 제공하는 플랫폼입니다.",
+  metadataBase: new URL(SITE_URL),
+  title: "릿업(LITUP) - 밴드 공연 정보 플랫폼",
+  description:
+    "릿업(LITUP)은 전국 밴드 공연 정보를 한 곳에서 확인할 수 있는 플랫폼입니다. 흩어진 라이브 클럽 공연 일정과 밴드 정보를 릿업에서 만나보세요.",
+  // 구글은 keywords 메타를 순위에 쓰지 않지만 네이버/다음 등은 참고하므로 표기 변형을 넣어둔다.
+  keywords: ["릿업", "릳업", "LITUP", "litup", "밴드 공연", "라이브 클럽", "인디 밴드", "공연 정보"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "릿업 LITUP",
+    locale: "ko_KR",
+    title: "릿업(LITUP) - 밴드 공연 정보 플랫폼",
+    description: "전국 밴드 공연 정보를 한 곳에서. 릿업(LITUP)",
+  },
   applicationName: "LITUP",
   appleWebApp: {
     capable: true,
@@ -69,6 +84,20 @@ export default function RootLayout({
           src="https://developers.kakao.com/sdk/js/kakao.js"
           async
         ></script>
+        {/* 검색 결과에 표시되는 사이트 이름을 "릿업"으로 알려주는 구조화 데이터.
+            alternateName에 한글/오타 표기를 넣어 "릿업", "릳업" 검색과 연결한다. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "릿업",
+              alternateName: ["LITUP", "릿업", "릳업", "litup.kr"],
+              url: SITE_URL,
+            }),
+          }}
+        />
       </head>
       <body
         suppressHydrationWarning
