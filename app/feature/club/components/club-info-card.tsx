@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { Club } from "@/app/feature/club/types";
 import {
@@ -110,7 +111,10 @@ const ClubInfoCard = ({ club, isOverlay = false }: ClubInfoCardProps) => {
 
   return (
     <div className="absolute inset-x-0 bottom-4 z-10 relative w-full min-w-[280px] px-2.5 md:px-10">
-      <div className="relative w-full h-[96px] bg-white rounded-[4px] flex items-center w-full px-5">
+      <Link
+        href={`/club/${club.id}`}
+        className="relative w-full h-[96px] bg-white rounded-[4px] flex items-center w-full px-5 cursor-pointer"
+      >
         <div className="flex items-center gap-4">
           <div className="relative size-16 rounded-full overflow-hidden shrink-0 bg-[#D9D9D9]">
             {clubWithImages.images?.[0]?.filePath && (
@@ -160,9 +164,14 @@ const ClubInfoCard = ({ club, isOverlay = false }: ClubInfoCardProps) => {
               ? "text-main hover:text-main"
               : "text-black-60 hover:text-main"
           }`}
-          onClick={() => mutate()}
+          onClick={(e) => {
+            // 카드 전체가 상세 페이지 링크이므로 즐겨찾기 클릭은 이동하지 않게 막는다
+            e.preventDefault();
+            e.stopPropagation();
+            mutate();
+          }}
         />
-      </div>
+      </Link>
     </div>
   );
 };
