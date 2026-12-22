@@ -11,6 +11,7 @@ import { Suspense } from "react";
 import Script from "next/script";
 import { ClarityInit } from "@/components/shared/clarity";
 import { ServiceWorkerRegister } from "@/components/shared/service-worker-register";
+import { APPLE_STARTUP_IMAGES } from "./splash-images";
 
 const suit = localFont({
   src: "./fonts/SUIT-Variable.woff2",
@@ -59,6 +60,8 @@ export const metadata: Metadata = {
     capable: true,
     title: "LITUP",
     statusBarStyle: "default",
+    // iOS 홈 화면 앱 시작 화면. 없으면 첫 페인트 전까지 빈(다크 모드는 검정) 화면이 뜬다.
+    startupImage: APPLE_STARTUP_IMAGES,
   },
   icons: {
     apple: "/icons/apple-touch-icon.png",
