@@ -60,8 +60,8 @@ export const metadata: Metadata = {
     capable: true,
     title: "LITUP",
     statusBarStyle: "default",
-    // iOS 홈 화면 앱 시작 화면. 없으면 첫 페인트 전까지 빈(다크 모드는 검정) 화면이 뜬다.
-    startupImage: APPLE_STARTUP_IMAGES,
+    // startupImage 는 여기에 두지 않는다. 사파리(아이폰) 요청에서는 metadata 가 <body>로 스트리밍되어
+    // iOS 가 읽지 못하므로 아래 RootLayout 의 <head>에 직접 명시한다.
   },
   icons: {
     apple: "/icons/apple-touch-icon.png",
@@ -83,6 +83,16 @@ export default function RootLayout({
         {/* Next 15 스트리밍 메타데이터는 manifest 링크를 <body>로 내보내는데, 크롬은 <head>의
             링크만 인식해서 PWA 설치가 안 된다. 그래서 head에 직접 명시한다. */}
         <link rel="manifest" href="/manifest.webmanifest" />
+        {/* iOS 홈 화면 웹앱: 같은 이유로 head 에 직접 명시. 시작 화면이 없으면 실행 직후 빈/검정 화면이 뜬다. */}
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        {APPLE_STARTUP_IMAGES.map((img) => (
+          <link
+            key={img.url}
+            rel="apple-touch-startup-image"
+            href={img.url}
+            media={img.media}
+          />
+        ))}
         <script
           src="https://developers.kakao.com/sdk/js/kakao.js"
           async
