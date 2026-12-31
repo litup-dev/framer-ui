@@ -20,7 +20,7 @@ for (const d of DEVICES) {
   const logo = await sharp(LOGO).resize(logoSize, logoSize, { fit: "contain", background: BG }).toBuffer();
   await sharp({ create: { width: w, height: h, channels: 3, background: BG } })
     .composite([{ input: logo, gravity: "center" }])
-    .png({ compressionLevel: 9, palette: true })
+    .removeAlpha().png({ compressionLevel: 9 })
     .toFile(`${OUT}/iphone-${w}x${h}.png`);
   console.log(`${OUT}/iphone-${w}x${h}.png`);
 }
